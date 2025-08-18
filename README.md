@@ -34,19 +34,49 @@ boot/
 └── README.md                       # This file
 ```
 
+
 ## 🛠️ Setup Instructions
 
-1. **Install Dependencies**:
+1. **Install PHP & Composer**
+   - Make sure you have PHP (>=8.1) and Composer installed on your computer.
+
+2. **Install Node.js & NPM**
+   - Make sure you have Node.js (>=16) and npm installed.
+
+3. **Install Dependencies**:
    ```bash
+   composer install
    npm install
    ```
 
-2. **Start Development Server**:
+4. **Create SQLite Database File**:
+   - In the `database` folder, create an empty SQLite file:
    ```bash
-   npm run dev
+   # On Linux/macOS
+   touch database/database.sqlite
+
+   # On Windows (PowerShell)
+   New-Item -ItemType File database/database.sqlite
    ```
 
-3. **Build for Production**:
+5. **Copy .env Example and Set App Key**:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+6. **Run Migrations**:
+   ```bash
+   php artisan migrate
+   ```
+
+7. **Start Development Server**:
+   ```bash
+   npm run dev
+   php artisan serve
+   ```
+
+8. **Build for Production**:
    ```bash
    npm run build
    ```
